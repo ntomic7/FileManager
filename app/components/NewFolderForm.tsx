@@ -8,7 +8,7 @@ type NewFolderFormProperties = {
 
 export function NewFolderForm({currentPath, onCreated}: NewFolderFormProperties)
 {
-    const [name, setName] = useState(" ");
+    const [name, setName] = useState("");
     const [error, setError] = useErrorMessage();
 
     async function handleSubmit(event: SubmitEvent<HTMLFormElement>){

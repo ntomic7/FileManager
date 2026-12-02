@@ -4,3 +4,5 @@ next-env.d.ts
 storage
 .env*.local
 .idea
+test-results/
+playwright-report/

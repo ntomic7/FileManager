@@ -2,6 +2,8 @@
 A web-based file manager built with Next.js and TypeScript. Files live on the
 server's filesystem, so there is no database.
 
+![CI](https://github.com/ntomic7/FileManager/actions/workflows/ci.yml/badge.svg)
+
 ![File manager](docs/FileManager-screenshot.png)
 
 ## Features
@@ -80,9 +82,13 @@ seed/       sample files copied into every new sandbox
   server paths.
 - **Cleanup:** expired sandboxes are removed when a request arrives (at most
   once every 10 minutes), so there is no background scheduler.
-- **Tests:** unit tests cover the security-critical code, including the attack
-  cases (`..`, absolute paths, sibling folders, null characters), sandbox ids,
-  cleanup and the storage quota.
+* **Tests:**
+  * **Unit tests** (Vitest) cover the security-critical code, including the attack cases
+      (`..`, absolute paths, sibling folders, null characters),
+      sandbox ids, cleanup and the storage quota. Run with `npm test`.
+  * **End-to-end tests** (Playwright) drive the app in a real browser: create a folder,
+     upload, rename, delete (with confirm and cancel). Run with `npm run test:e2e`.
+  * **CI:** GitHub Actions runs the typecheck, unit tests, production build and E2E tests on every push.
 - **Cookie security:** the cookie is not marked `Secure`, because the app runs
     over plain HTTP locally and in Docker. Behind HTTPS it should be.
 - **Not production-ready:** there is no rate limiting, and files are stored on

@@ -3,12 +3,15 @@ import {defineConfig} from "@playwright/test";
 export default defineConfig({
     testDir: "./e2e",
     testMatch: "**/*.e2e.ts",
+    reporter: process.env.CI ? "github" : "list",
     webServer: {
         command: "npm run dev",
         url: "http://localhost:3000",
-        reuseExistingServer: true,
+        reuseExistingServer: !process.env.CI,
+        timeout: 120_000,
     },
     use: {
         baseURL: "http://localhost:3000",
+        trace: "retain-on-failure",
     },
 });
